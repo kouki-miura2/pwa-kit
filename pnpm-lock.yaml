@@ -210,7 +210,11 @@ importers:
         specifier: 'catalog:'
         version: 1.12.0(@types/node@26.6.12)(@vitest/ui@5.1.2)(typescript@7.1.2)
 
-  apps/website:
+  apps/frontend:
+    dependencies:
+      utils:
+        specifier: workspace:*
+        version: link:../../packages/utils
     devDependencies:
       typescript:
         specifier: 'catalog:'

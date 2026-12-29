@@ -1,1 +1,2 @@
-document.querySelector('#app')!.innerHTML = `Vue base!`
+import { fn } from 'utils'
+document.querySelector('#app')!.innerHTML = fn()
