@@ -1,3 +1,3 @@
-export const fn = function fn() {
+export const fn = () => {
   return 'Hello, Vite+!'
 }
