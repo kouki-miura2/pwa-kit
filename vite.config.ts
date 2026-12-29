@@ -1,0 +1,31 @@
+import cloudflare from '@cloudflare/oxlint-config/vite-plus'
+import { defineConfig } from 'vite-plus'
+
+export default defineConfig({
+  staged: {
+    '*': 'vp check --fix',
+  },
+  fmt: {
+    semi: false,
+    singleQuote: true,
+    sortImports: true,
+  },
+  lint: {
+    extends: [cloudflare],
+    env: cloudflare.env,
+    ignorePatterns: [...cloudflare.ignorePatterns, '**/worker-configuration.d.ts'],
+    options: { typeCheck: true },
+    jsPlugins: [{ name: 'vite-plus', specifier: 'vite-plus/oxlint-plugin' }],
+    rules: {
+      'func-style': ['error', 'expression'],
+      'no-console': ['error', { allow: ['error'] }],
+      'react/jsx-no-target-blank': 'off',
+      'typescript/no-non-null-assertion': 'off',
+      'vite-plus/prefer-vite-plus-imports': 'error',
+    },
+    overrides: [{ files: ['**/*.vue'], env: { vue: true } }],
+  },
+  run: {
+    cache: true,
+  },
+})
