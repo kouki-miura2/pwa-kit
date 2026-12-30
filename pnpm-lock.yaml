@@ -192,6 +192,9 @@ catalogs:
     '@vue/content-mapper':
       specifier: 4.0.0-alpha.20
       version: 4.0.0-alpha.20
+    pinia:
+      specifier: ^4.1.1
+      version: 4.1.1
     typescript:
       specifier: ^7.1.2
       version: 7.1.2
@@ -224,6 +227,9 @@ importers:
 
   apps/frontend:
     dependencies:
+      pinia:
+        specifier: 'catalog:'
+        version: 4.1.1(@vue/devtools-api@8.2.1)(typescript@7.1.2)(vue@3.5.48(typescript@7.1.2))
       utils:
         specifier: workspace:*
         version: link:../../packages/utils
@@ -232,7 +238,7 @@ importers:
         version: 3.5.48(typescript@7.1.2)
       vue-router:
         specifier: 'catalog:'
-        version: 5.7.7(@voidzero-dev/vite-plus-core@8.4.5000(@types/node@26.6.12)(typescript@7.1.2))(@vue/compiler-sfc@3.5.48)(vue@3.5.48(typescript@7.1.2))
+        version: 5.7.7(@voidzero-dev/vite-plus-core@8.4.5000(@types/node@26.6.12)(typescript@7.1.2))(@vue/compiler-sfc@3.5.48)(pinia@4.1.1(@vue/devtools-api@8.2.1)(typescript@7.1.2)(vue@3.5.48(typescript@7.1.2)))(vue@3.5.48(typescript@7.1.2))
     devDependencies:
       '@vitejs/plugin-vue':
         specifier: 'catalog:'
@@ -1329,6 +1335,16 @@ packages:
     resolution: {integrity: sha512-qcJu88Q2IWqJsDD529JKMdwGm/dvInW4HvQnRwiH9JtihJvzGOscDtHE3x1pBKeUOTysQ8kVmLnJ2kJu7yhcGA==}
     engines: {node: '>=12'}
 
+  pinia@4.1.1:
+    resolution: {integrity: sha512-ChgJwWN8iY/HDE2RISf+DXwmmjGhi9D6r6H5hcoesQmqoQQO34ufiwUN0kNT6NGM0DlQMlPdVWo+wnbTQG+Z/A==}
+    peerDependencies:
+      '@vue/devtools-api': ^8.2.1
+      typescript: '>=5.6.0'
+      vue: ^3.5.11
+    peerDependenciesMeta:
+      typescript:
+        optional: true
+
   pngjs@7.0.0:
     resolution: {integrity: sha512-LKWqWJRhstyYo9pGvgor/ivk2w94eSjE3RGVuzLGlr3NmD8bf7RcYGze1mNdEHRP6TRP6rMuDHk5t44hnTRyow==}
     engines: {node: '>=14.19.0'}
@@ -2300,6 +2316,14 @@ snapshots:
 
   picomatch@4.0.7: {}
 
+  pinia@4.1.1(@vue/devtools-api@8.2.1)(typescript@7.1.2)(vue@3.5.48(typescript@7.1.2)):
+    dependencies:
+      '@vue/devtools-api': 8.2.1
+      nostics: 1.4.0
+      vue: 3.5.48(typescript@7.1.2)
+    optionalDependencies:
+      typescript: 7.1.2
+
   pngjs@7.0.0: {}
 
   postcss@8.5.35:
@@ -2476,7 +2500,7 @@ snapshots:
     transitivePeerDependencies:
       - msw
 
-  vue-router@5.7.7(@voidzero-dev/vite-plus-core@8.4.5000(@types/node@26.6.12)(typescript@7.1.2))(@vue/compiler-sfc@3.5.48)(vue@3.5.48(typescript@7.1.2)):
+  vue-router@5.7.7(@voidzero-dev/vite-plus-core@8.4.5000(@types/node@26.6.12)(typescript@7.1.2))(@vue/compiler-sfc@3.5.48)(pinia@4.1.1(@vue/devtools-api@8.2.1)(typescript@7.1.2)(vue@3.5.48(typescript@7.1.2)))(vue@3.5.48(typescript@7.1.2)):
     dependencies:
       '@vue/devtools-api': 8.2.1
       confbox: 0.3.2
@@ -2488,6 +2512,7 @@ snapshots:
       vue: 3.5.48(typescript@7.1.2)
     optionalDependencies:
       '@vue/compiler-sfc': 3.5.48
+      pinia: 4.1.1(@vue/devtools-api@8.2.1)(typescript@7.1.2)(vue@3.5.48(typescript@7.1.2))
       vite: '@voidzero-dev/vite-plus-core@8.4.5000(@types/node@26.6.12)(typescript@7.1.2)'
     transitivePeerDependencies:
       - '@farmfe/core'
