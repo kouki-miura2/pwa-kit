@@ -6,6 +6,7 @@ export default defineConfig({
     '*': 'vp check --fix',
   },
   fmt: {
+    ignorePatterns: ['**/typed-router.d.ts'],
     semi: false,
     singleQuote: true,
     sortImports: true,
@@ -13,7 +14,11 @@ export default defineConfig({
   lint: {
     extends: [cloudflare],
     env: cloudflare.env,
-    ignorePatterns: [...cloudflare.ignorePatterns, '**/worker-configuration.d.ts'],
+    ignorePatterns: [
+      ...cloudflare.ignorePatterns,
+      '**/worker-configuration.d.ts',
+      '**/typed-router.d.ts',
+    ],
     options: { typeAware: false, typeCheck: false },
     jsPlugins: [{ name: 'vite-plus', specifier: 'vite-plus/oxlint-plugin' }],
     rules: {
