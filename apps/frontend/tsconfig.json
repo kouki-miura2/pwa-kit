@@ -19,5 +19,12 @@
     "noUnusedParameters": true,
     "erasableSyntaxOnly": true,
     "noFallthroughCasesInSwitch": true
-  }
+  },
+  "contentMappers": [
+    {
+      "package": "@vue/content-mapper",
+      // optional from TypeScript 7.1
+      "extensions": [".vue"]
+    }
+  ]
 }

@@ -1,4 +1,6 @@
-import { fn } from 'utils'
+import { createApp } from 'vue'
+
+import App from './App.vue'
 
 import './style.css'
-document.querySelector('#app')!.innerHTML = fn()
+createApp(App).mount('#app')

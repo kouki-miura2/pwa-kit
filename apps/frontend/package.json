@@ -4,13 +4,17 @@
   "type": "module",
   "scripts": {
     "dev": "vp dev",
-    "build": "tsc && vp build",
-    "preview": "vp preview"
+    "build": "tsc --runExternalCode && vp build",
+    "preview": "vp preview",
+    "test": "vp test"
   },
   "dependencies": {
-    "utils": "workspace:*"
+    "utils": "workspace:*",
+    "vue": "catalog:"
   },
   "devDependencies": {
+    "@vitejs/plugin-vue": "catalog:",
+    "@vue/content-mapper": "catalog:",
     "typescript": "catalog:",
     "vite": "catalog:",
     "vite-plus": "catalog:"

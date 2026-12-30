@@ -1,10 +1,10 @@
 {
   "name": "vue-base",
-  "version": "0.0.0",
+  "version": "0.0.1",
   "private": true,
   "type": "module",
   "scripts": {
-    "ready": "vp check && vp run -r test && vp run -r build",
+    "ready": "vp check && vp lint --type-aware --type-check packages && vp run -r test && vp run -r build",
     "dev": "vp run frontend#dev",
     "prepare": "vp config"
   },
