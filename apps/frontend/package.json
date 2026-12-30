@@ -10,16 +10,19 @@
     "test": "vp test"
   },
   "dependencies": {
+    "@mdi/font": "catalog:",
     "pinia": "catalog:",
     "utils": "workspace:*",
     "vue": "catalog:",
-    "vue-router": "catalog:"
+    "vue-router": "catalog:",
+    "vuetify": "catalog:"
   },
   "devDependencies": {
     "@vitejs/plugin-vue": "catalog:",
     "@vue/content-mapper": "catalog:",
     "typescript": "catalog:",
     "vite": "catalog:",
+    "vite-plugin-vuetify": "catalog:",
     "vite-plus": "catalog:"
   }
 }

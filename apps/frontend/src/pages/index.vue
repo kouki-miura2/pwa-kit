@@ -7,5 +7,13 @@ const counter = useCounterStore()
 
 <template>
   <!-- Replace the code below with your own template -->
-  <button type="button" @click="counter.increment">count: {{ counter.count }}</button>
+  <div class="contents">
+    <v-btn @click="counter.increment">Count is: {{ counter.count }}</v-btn>
+  </div>
 </template>
+
+<style scoped>
+.contents {
+  margin: 20px;
+}
+</style>
