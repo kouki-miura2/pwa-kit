@@ -51,11 +51,19 @@ vp run ready
 vp run -r test
 ```
 
+- Type-check all packages (also runs on every commit):
+
+```bash
+vp run typecheck
+```
+
 - Build the monorepo:
 
 ```bash
 vp run -r build
 ```
+
+> Use this command for deployments too. Running `vp build` directly skips type checking, and `vp run frontend#build` does not rebuild `utils`.
 
 - Run the development server:
 

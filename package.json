@@ -4,7 +4,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "ready": "vp check && vp lint --type-aware --type-check packages && vp run -r test && vp run -r build",
+    "ready": "vp check && vp run typecheck && vp run -r test && vp run -r build",
+    "typecheck": "vp run utils#build && vp run frontend#typecheck && vp lint --type-aware --type-check packages",
     "dev": "vp run frontend#dev",
     "prepare": "vp config"
   },

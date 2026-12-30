@@ -4,7 +4,8 @@
   "type": "module",
   "scripts": {
     "dev": "vp dev",
-    "build": "tsc --runExternalCode && vp build",
+    "typecheck": "tsc --runExternalCode",
+    "build": "vp run typecheck && vp build",
     "preview": "vp preview",
     "test": "vp test"
   },
