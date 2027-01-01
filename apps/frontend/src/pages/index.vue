@@ -1,14 +1,26 @@
 <script setup lang="ts">
 import { useCounterStore } from '../stores/counter.ts'
+import { useLoadingStore } from '../stores/loading.ts'
 
 // Replace the code below with your own script
 const counter = useCounterStore()
+
+// Example of using the loading store to fetch items with a loading state
+const loading = useLoadingStore()
+const load = () =>
+  loading.withLoading(
+    () =>
+      new Promise((resolve) => {
+        setTimeout(resolve, 3000)
+      }),
+  )
 </script>
 
 <template>
   <!-- Replace the code below with your own template -->
   <div class="contents">
-    <v-btn @click="counter.increment">Count is: {{ counter.count }}</v-btn>
+    <v-btn @click="counter.increment">Count is: {{ counter.count }}</v-btn><br />
+    <v-btn @click="load">Load</v-btn>
   </div>
 </template>
 

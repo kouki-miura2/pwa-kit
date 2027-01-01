@@ -19,24 +19,29 @@
       .initial-loading[hidden] {
         display: none;
       }
-      .initial-loading-dot {
+      /* Also used by LoadingScreen.vue */
+      .loading-dots {
+        display: flex;
+        gap: 12px;
+      }
+      .loading-dot {
         width: 20px;
         height: 20px;
         border-radius: 50%;
         background: #42a5f5;
-        animation: initial-loading-bounce 0.5s cubic-bezier(0.3, 0, 0.6, 1) infinite alternate;
+        animation: loading-bounce 0.5s cubic-bezier(0.3, 0, 0.6, 1) infinite alternate;
         animation-delay: -0.3s;
       }
-      .initial-loading-dot:nth-child(2) {
+      .loading-dot:nth-child(2) {
         background: #ffca28;
         animation-delay: -0.15s;
       }
-      .initial-loading-dot:nth-child(3) {
+      .loading-dot:nth-child(3) {
         background: #ec407a;
         animation-delay: 0s;
       }
       /* Squash on the ground, then stretch while jumping */
-      @keyframes initial-loading-bounce {
+      @keyframes loading-bounce {
         from {
           transform: translateY(20px) scale(1.3, 0.7);
         }
@@ -53,9 +58,11 @@
     <!-- Vue replaces the contents of #app when the app is mounted -->
     <div id="app">
       <div id="initial-loading" class="initial-loading" role="status" aria-label="Loading">
-        <span class="initial-loading-dot"></span>
-        <span class="initial-loading-dot"></span>
-        <span class="initial-loading-dot"></span>
+        <div class="loading-dots">
+          <span class="loading-dot"></span>
+          <span class="loading-dot"></span>
+          <span class="loading-dot"></span>
+        </div>
       </div>
       <div id="initial-loading-error" class="initial-loading" role="alert" hidden>
         <span>Failed to load.</span>

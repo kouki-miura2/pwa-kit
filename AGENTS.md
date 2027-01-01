@@ -38,3 +38,7 @@ release. Add a tool name to select part of the graph. For example, run
 - [ ] If setup, runtime, or package-manager behavior looks wrong, run `vp env doctor` and include its output when asking for help.
 
 <!--VITE PLUS END-->
+
+# Project Guide
+
+- Before changing `apps/frontend`, read `apps/frontend/README.md` for how to use shared features such as the loading screen.

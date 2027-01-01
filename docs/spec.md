@@ -24,3 +24,9 @@
 - Switches to the app once loading has finished and the minimum display time has passed
 - The minimum display time is set in seconds by `VITE_INITIAL_LOADING_MIN_SECONDS` in `.env` (default: `1`)
 - If loading fails, immediately shows an error message and a reload button
+
+### Loading screen
+
+- Covers the current screen with a semi-transparent layer and shows the same animation as the initial loading screen
+- Blocks user interaction while shown
+- Stays until all running loads have finished, whether they succeed or fail

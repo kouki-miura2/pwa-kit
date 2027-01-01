@@ -1,3 +1,7 @@
+<script setup lang="ts">
+import LoadingScreen from './components/LoadingScreen.vue'
+</script>
+
 <template>
   <v-app>
     <!-- Replace the code below with your own template -->
@@ -12,5 +16,7 @@
     <v-main>
       <RouterView />
     </v-main>
+
+    <LoadingScreen />
   </v-app>
 </template>
