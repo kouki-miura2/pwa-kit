@@ -1,17 +1,30 @@
-import { createPinia } from 'pinia'
-import { createApp } from 'vue'
-import { createRouter, createWebHistory } from 'vue-router'
-import { routes } from 'vue-router/auto-routes'
-import { createVuetify } from 'vuetify'
+// Keep static imports here minimal: everything they pull in, CSS included, delays the
+// initial loading screen in index.html. Import app dependencies in bootstrap.ts instead.
+import { parseSeconds, withMinDuration } from './utils/minDuration.ts'
 
-import App from './App.vue'
+const DEFAULT_MIN_SECONDS = 1
 
-import '@mdi/font/css/materialdesignicons.css'
-import './style.css'
-import 'vuetify/styles'
+const loadApp = async () => {
+  const { createReadyApp } = await import('./bootstrap.ts')
+  return createReadyApp()
+}
 
-createApp(App)
-  .use(createRouter({ history: createWebHistory(), routes }))
-  .use(createPinia())
-  .use(createVuetify())
-  .mount('#app')
+const showError = () => {
+  document.querySelector('#initial-loading')?.setAttribute('hidden', '')
+  document.querySelector('#initial-loading-error')?.removeAttribute('hidden')
+  document
+    .querySelector('#initial-loading-reload')
+    ?.addEventListener('click', () => location.reload())
+}
+
+try {
+  const minSeconds = parseSeconds(
+    import.meta.env.VITE_INITIAL_LOADING_MIN_SECONDS,
+    DEFAULT_MIN_SECONDS,
+  )
+  const app = await withMinDuration(loadApp(), minSeconds * 1000)
+  app.mount('#app')
+} catch (error) {
+  console.error(error)
+  showError()
+}

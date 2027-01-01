@@ -1,45 +1,51 @@
-# Vue base
+# PWA Kit
 
-A Vue starter template powered by Vite+.
+A PWA starter kit powered by Vite+.
 
-## How This Template Was Built
+## Principles
 
-### 1. Vite+ and TypeScript base
+- Frontend only
+- No secrets stored
 
-- Create the project with `vp create`
-- Set up formatting and linting in `vite.config.ts`
-- Simplify the generated project
-- Add the Noto Sans JP font
+## Tech Stack
 
-### 2. Vue
+- Vite+
+- pnpm
+- Noto Sans JP
+- Vue 3
+- Vuetify 4
+- Vue Router
+- Pinia
 
-- Install Vue 3 and `@vitejs/plugin-vue`
-- Enable the Vue plugin in the frontend Vite config
-- Set up type checking for `.vue` files with `@vue/content-mapper`
-- Mount the root `App.vue` component
+## Features
 
-### 3. Vue Router
-
-- Install Vue Router
-- Define routes and register the router
-- Add `<RouterView>` to `App.vue`
-
-### 4. Pinia
-
-- Install Pinia
-- Register Pinia in `main.ts`
-
-### 5. Vuetify
-
-- Install Vuetify and `vite-plugin-vuetify`
-- Enable the Vuetify plugin in the frontend Vite config
-- Register Vuetify in `main.ts`
-- Set Noto Sans JP as the default font
-- Install an icon set (`@mdi/font`)
+- Initial loading screen
+  - Shown while initial resources and data are loading
+- Loading screen
+  - Shown while data is loading
+- PWA installation screen
+  - Guides users through installing the PWA
+- Version updates
+  - Lets users check for updates and reload the app
+- Logging
+  - Records access and event logs
+- OSS license display
+- Google Analytics wrapper
+- IndexedDB wrapper
 
 ## Development
 
-- Check everything is ready:
+- Create the environment file, then edit it as needed:
+
+```bash
+cp apps/frontend/.env.example apps/frontend/.env
+```
+
+| Variable                           | Description                                                                |
+| ---------------------------------- | -------------------------------------------------------------------------- |
+| `VITE_INITIAL_LOADING_MIN_SECONDS` | Minimum time to show the initial loading screen, in seconds (default: `1`) |
+
+- Run all checks, tests, and builds:
 
 ```bash
 vp run ready
@@ -63,7 +69,7 @@ vp run typecheck
 vp run -r build
 ```
 
-> Use this command for deployments too. Running `vp build` directly skips type checking, and `vp run frontend#build` does not rebuild `utils`.
+> Use this command for deployment builds too. Running `vp build` directly skips type checking, and `vp run frontend#build` does not rebuild `utils`.
 
 - Run the development server:
 
