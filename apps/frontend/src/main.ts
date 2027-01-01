@@ -1,5 +1,6 @@
 // Keep static imports here minimal: everything they pull in, CSS included, delays the
 // initial loading screen in index.html. Import app dependencies in bootstrap.ts instead.
+import { captureInstallPrompt } from './utils/installPrompt.ts'
 import { parseSeconds, withMinDuration } from './utils/minDuration.ts'
 
 const DEFAULT_MIN_SECONDS = 1
@@ -16,6 +17,8 @@ const showError = () => {
     .querySelector('#initial-loading-reload')
     ?.addEventListener('click', () => location.reload())
 }
+
+captureInstallPrompt()
 
 try {
   const minSeconds = parseSeconds(

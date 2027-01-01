@@ -30,3 +30,13 @@
 - Covers the current screen with a semi-transparent layer and shows the same animation as the initial loading screen
 - Blocks user interaction while shown
 - Stays until all running loads have finished, whether they succeed or fail
+
+### PWA installation screen
+
+- Shown at `/install`
+- Shows one of the following:
+  - Already installed: a message saying so
+  - The browser can open its install dialog from JavaScript (such as Chrome and Edge): an install button
+  - iPhone and iPad, which cannot install apps from JavaScript: the steps for adding the app to the home screen from the Share menu
+  - Other browsers, or after the install dialog is dismissed: how to install from the browser menu
+- The app name, colors, and icons are set in the web app manifest

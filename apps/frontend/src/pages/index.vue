@@ -1,9 +1,11 @@
 <script setup lang="ts">
 import { useCounterStore } from '../stores/counter.ts'
+import { useInstallStore } from '../stores/install.ts'
 import { useLoadingStore } from '../stores/loading.ts'
 
 // Replace the code below with your own script
 const counter = useCounterStore()
+const install = useInstallStore()
 
 // Example of using the loading store to fetch items with a loading state
 const loading = useLoadingStore()
@@ -20,7 +22,8 @@ const load = () =>
   <!-- Replace the code below with your own template -->
   <div class="contents">
     <v-btn @click="counter.increment">Count is: {{ counter.count }}</v-btn><br />
-    <v-btn @click="load">Load</v-btn>
+    <v-btn @click="load">Load</v-btn><br />
+    <v-btn v-if="!install.isInstalled" to="/install">Install app</v-btn>
   </div>
 </template>
 
