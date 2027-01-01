@@ -22,6 +22,7 @@
     "@vue/content-mapper": "catalog:",
     "typescript": "catalog:",
     "vite": "catalog:",
+    "vite-plugin-pwa": "catalog:",
     "vite-plugin-vuetify": "catalog:",
     "vite-plus": "catalog:"
   }

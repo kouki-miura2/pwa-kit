@@ -47,6 +47,13 @@ declare module 'vue-router/auto-routes' {
       Record<never, never>,
       | never
     >,
+    '/version': RouteRecordInfo<
+      '/version',
+      '/version',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
   }
 
   /**
@@ -71,6 +78,14 @@ declare module 'vue-router/auto-routes' {
     'src/pages/install.vue': {
       routes:
         | '/install'
+      views:
+        | never
+      pathParamNames:
+        | never
+    }
+    'src/pages/version.vue': {
+      routes:
+        | '/version'
       views:
         | never
       pathParamNames:

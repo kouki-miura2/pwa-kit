@@ -16,6 +16,7 @@ A PWA starter kit powered by Vite+.
 - Vuetify 4
 - Vue Router
 - Pinia
+- vite-plugin-pwa
 
 ## Features
 

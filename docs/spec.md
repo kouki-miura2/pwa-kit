@@ -40,3 +40,15 @@
   - iPhone and iPad, which cannot install apps from JavaScript: the steps for adding the app to the home screen from the Share menu
   - Other browsers, or after the install dialog is dismissed: how to install from the browser menu
 - The app name, colors, and icons are set in the web app manifest
+
+### Version updates
+
+- Checks for a new version when the app is opened, when it returns to the foreground, and every hour
+- Downloads a new version in the background, then shows a message with "Update" and "Later" buttons
+  - "Update" switches to the new version and reloads the app
+  - "Later" hides the message until the next new version or the next page load
+  - Closing the app completely and opening it again also switches to the new version
+  - Never switches on its own while the app is open, so that no input is lost
+- If the app is open in several tabs, updating one tab shows the message in the others
+- The version screen at `/version` shows the current version and lets users check for updates at any time
+- The app also works offline after the first visit, because the service worker caches its files

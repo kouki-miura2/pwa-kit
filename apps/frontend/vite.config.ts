@@ -1,8 +1,26 @@
 import vue from '@vitejs/plugin-vue'
+import { VitePWA } from 'vite-plugin-pwa'
 import vuetify from 'vite-plugin-vuetify'
 import { defineConfig } from 'vite-plus'
 import VueRouter from 'vue-router/vite'
 
 export default defineConfig({
-  plugins: [VueRouter({}), vue(), vuetify({})],
+  plugins: [
+    VueRouter({}),
+    vue(),
+    vuetify({}),
+    // Generates sw.js when building. It is registered in src/stores/update.ts.
+    VitePWA({
+      // A new version waits until the user chooses to update
+      registerType: 'prompt',
+      injectRegister: false,
+      // Use public/manifest.webmanifest
+      manifest: false,
+      workbox: {
+        globPatterns: ['**/*.{js,css,html,woff2,png,svg,webmanifest}'],
+        // The Japanese fonts exceed the default of 2 MiB
+        maximumFileSizeToCacheInBytes: 3 * 1024 * 1024,
+      },
+    }),
+  ],
 })

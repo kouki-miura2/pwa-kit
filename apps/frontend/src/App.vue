@@ -1,9 +1,17 @@
 <script setup lang="ts">
 import LoadingScreen from './components/LoadingScreen.vue'
+import UpdateSnackbar from './components/UpdateSnackbar.vue'
 import { useInstallStore } from './stores/install.ts'
+import { useUpdateStore } from './stores/update.ts'
 
 // Create the store at startup so that it doesn't miss the browser's install events
 useInstallStore()
+
+// The service worker exists only in production builds
+const update = useUpdateStore()
+if (import.meta.env.PROD) {
+  void update.start()
+}
 </script>
 
 <template>
@@ -21,6 +29,7 @@ useInstallStore()
       <RouterView />
     </v-main>
 
+    <UpdateSnackbar />
     <LoadingScreen />
   </v-app>
 </template>
