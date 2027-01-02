@@ -3,9 +3,11 @@ import LoadingScreen from './components/LoadingScreen.vue'
 import UpdateSnackbar from './components/UpdateSnackbar.vue'
 import { useInstallStore } from './stores/install.ts'
 import { useUpdateStore } from './stores/update.ts'
+import { logEvent } from './utils/logging.ts'
 
 // Create the store at startup so that it doesn't miss the browser's install events
-useInstallStore()
+const install = useInstallStore()
+logEvent('app_start', { display_mode: install.isInstalled ? 'standalone' : 'browser' })
 
 // The service worker exists only in production builds
 const update = useUpdateStore()

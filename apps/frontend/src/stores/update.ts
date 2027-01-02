@@ -1,6 +1,8 @@
 import { defineStore } from 'pinia'
 import { ref, shallowRef } from 'vue'
 
+import { logEvent } from '../utils/logging.ts'
+
 const CHECK_INTERVAL_MS = 60 * 60 * 1000
 
 /** Resolves once the worker has finished installing, and rejects if the installation fails. */
@@ -111,6 +113,7 @@ export const useUpdateStore = defineStore('update', () => {
 
   /** Switches to the new version and reloads the app. */
   const update = () => {
+    logEvent('pwa_update')
     const waiting = registration.value?.waiting
     if (!waiting) {
       // Another tab has already switched to the new version

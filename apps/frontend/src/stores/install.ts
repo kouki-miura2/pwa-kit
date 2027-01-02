@@ -3,6 +3,7 @@ import { computed, ref, shallowRef } from 'vue'
 
 import { takeCapturedInstallPrompt } from '../utils/installPrompt.ts'
 import type { BeforeInstallPromptEvent } from '../utils/installPrompt.ts'
+import { logEvent } from '../utils/logging.ts'
 import { isIosDevice } from '../utils/platform.ts'
 
 export const useInstallStore = defineStore('install', () => {
@@ -24,6 +25,7 @@ export const useInstallStore = defineStore('install', () => {
     promptEvent.value = event as BeforeInstallPromptEvent
   })
   window.addEventListener('appinstalled', () => {
+    logEvent('pwa_install')
     isInstalled.value = true
     promptEvent.value = undefined
   })

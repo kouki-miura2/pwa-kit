@@ -52,3 +52,29 @@
 - If the app is open in several tabs, updating one tab shows the message in the others
 - The version screen at `/version` shows the current version and lets users check for updates at any time
 - The app also works offline after the first visit, because the service worker caches its files
+
+### Logging
+
+- Sends logs to Google Analytics 4, where they are analyzed
+- Access log: a `page_view` event each time a screen is shown, including the first one
+- Event log: events defined by the app, such as starting a mode. These are built in:
+  - `app_start`: the app was opened, and whether as an installed app or in a browser (`display_mode`)
+  - `pwa_install`: the app was installed (only in browsers that report it, so not on iPhone and iPad)
+  - `pwa_update`: the user chose to update to a new version
+- Sends the app version (`app_version`) with every event
+- Removes the query and hash from page URLs, except for campaign parameters, because they may contain private data
+- Sends nothing and loads nothing from Google unless `VITE_GA_MEASUREMENT_ID` is set
+- Offline logs: logs recorded while offline are saved in IndexedDB and sent once the device is back online
+  - Also logs when the device goes offline (`offline_start`) and comes back online (`offline_end`, with the length in `offline_seconds`)
+  - If the app is closed before it is back online, sends them the next time it is opened online. In that case, `offline_end` is when the app was opened
+  - Google Analytics records when it receives a log, so saved logs also have the original time (`occurred_at`, UTC). Logs recorded while offline have `is_offline`
+  - Keeps up to 1,000 logs, deleting the oldest first
+  - Logs may still be lost if the connection drops again right after coming back, or if the device has a network connection without internet access
+
+### OSS license display
+
+### IndexedDB wrapper
+
+- Provides promise-based functions for reading and writing IndexedDB
+- Runs several operations as one transaction, so that either all or none of them take effect
+- Supports upgrading the database, without being blocked by other tabs that run an older version of the app

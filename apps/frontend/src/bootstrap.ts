@@ -6,6 +6,7 @@ import { createVuetify } from 'vuetify'
 
 import App from './App.vue'
 import { loadInitialData } from './initialData.ts'
+import { startLogging } from './utils/logging.ts'
 
 import '@mdi/font/css/materialdesignicons.css'
 import './style.css'
@@ -19,6 +20,7 @@ export const createReadyApp = async () => {
 
   // Installing the router starts the first navigation, so do it after the data is available
   const router = createRouter({ history: createWebHistory(), routes })
+  startLogging(router, import.meta.env.VITE_GA_MEASUREMENT_ID)
   app.use(router)
   await router.isReady()
 

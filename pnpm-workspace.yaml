@@ -9,6 +9,7 @@ catalog:
   '@types/node': ^26.6.5
   '@vitejs/plugin-vue': ^6.1.2
   '@vue/content-mapper': 4.0.0-alpha.20
+  fake-indexeddb: ^6.2.9
   pinia: ^4.1.1
   typescript: ^7.1.2
   vite: npm:@voidzero-dev/vite-plus-core@8.4.5000
