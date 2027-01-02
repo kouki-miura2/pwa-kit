@@ -93,3 +93,11 @@ await database.delete('notes', 1)
 ```
 
 Use `database.transaction` to run several operations as one. See `src/utils/offlineLog.ts` for examples. Change the database name in `src/database.ts` to that of your app.
+
+## OSS license display
+
+Link to `/licenses` to show the licenses of the open source software in the app. Packages bundled into the app are listed automatically when it is built.
+
+If you add software in another way, such as copying a font into `public`, add its license to `plugins/additionalLicenses.ts`.
+
+The list does not exist in `vp run dev`, so the screen shows an error there. Use `vp run -r build` and `vp run frontend#preview` to see it.

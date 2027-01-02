@@ -26,7 +26,8 @@ const load = () =>
     <v-btn @click="load">Load</v-btn><br />
     <v-btn @click="logEvent('mode_start', { mode: 'A' })">Start mode A</v-btn><br />
     <v-btn v-if="!install.isInstalled" to="/install">Install app</v-btn><br />
-    <v-btn to="/version">Version</v-btn>
+    <v-btn to="/version">Version</v-btn><br />
+    <v-btn to="/licenses">Licenses</v-btn>
   </div>
 </template>
 

@@ -73,6 +73,11 @@
 
 ### OSS license display
 
+- The license screen at `/licenses` lists the open source software in the app, with the version, license name, and full license text
+- The list is generated when the app is built, so it always matches the packages in the app. It does not include packages used only for development
+- Also includes software that is not bundled from packages: the Noto Sans JP font and Workbox, which is part of the service worker
+- Works offline
+
 ### IndexedDB wrapper
 
 - Provides promise-based functions for reading and writing IndexedDB

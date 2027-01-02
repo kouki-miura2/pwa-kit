@@ -4,11 +4,20 @@ import vuetify from 'vite-plugin-vuetify'
 import { defineConfig } from 'vite-plus'
 import VueRouter from 'vue-router/vite'
 
+import { additionalLicenses } from './plugins/additionalLicenses.ts'
+
+// Shown by src/pages/licenses.vue
+const LICENSE_FILE = 'licenses.json'
+
 export default defineConfig({
+  build: {
+    license: { fileName: LICENSE_FILE },
+  },
   plugins: [
     VueRouter({}),
     vue(),
     vuetify({}),
+    additionalLicenses(LICENSE_FILE),
     // Generates sw.js when building. It is registered in src/stores/update.ts.
     VitePWA({
       // A new version waits until the user chooses to update
@@ -17,7 +26,7 @@ export default defineConfig({
       // Use public/manifest.webmanifest
       manifest: false,
       workbox: {
-        globPatterns: ['**/*.{js,css,html,woff2,png,svg,webmanifest}'],
+        globPatterns: ['**/*.{js,css,html,woff2,png,svg,webmanifest,json}'],
         // The Japanese fonts exceed the default of 2 MiB
         maximumFileSizeToCacheInBytes: 3 * 1024 * 1024,
       },
