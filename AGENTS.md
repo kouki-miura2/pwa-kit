@@ -42,6 +42,7 @@ release. Add a tool name to select part of the graph. For example, run
 # Project Guide
 
 - `docs/spec.md` describes what each feature does, and `apps/frontend/README.md` describes how to use it. Update both when changing a feature, and keep the README sections in the order of "Features" in the specs.
+- Before committing, read `.agents/skills/git-commit/SKILL.md` and follow it.
 - Before changing `apps/frontend`, read the sections of `apps/frontend/README.md` that apply:
   - Loading data at startup, or changing `index.html`, `src/main.ts`, or `src/bootstrap.ts`: "Initial loading screen"
   - Running async work that the user waits for: "Loading screen"
