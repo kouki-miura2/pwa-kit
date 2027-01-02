@@ -78,6 +78,17 @@
 - Also includes software that is not bundled from packages: the Noto Sans JP font and Workbox, which is part of the service worker
 - Works offline
 
+### Google Analytics wrapper
+
+- Used by the logging feature to send events to Google Analytics 4
+- Loads the Google Analytics library (gtag.js) from Google at runtime, and only when a measurement ID is given. Without one, all functions do nothing
+- Sends events with a name and parameters, and can add common parameters to every event
+- Does not send page views on its own, so that the app controls when they are sent
+- Sets the URL sent with events, without the query and hash except for campaign parameters
+- Keeps events sent before the library has loaded in memory, and sends them once it has loaded
+- If the library fails to load, such as when the app is opened offline, loads it again when the device is back online
+- Cannot tell whether an event has reached Google Analytics, because the library does not report it
+
 ### IndexedDB wrapper
 
 - Provides promise-based functions for reading and writing IndexedDB

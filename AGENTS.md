@@ -41,4 +41,13 @@ release. Add a tool name to select part of the graph. For example, run
 
 # Project Guide
 
-- Before changing `apps/frontend`, read `apps/frontend/README.md` for how to use shared features such as the loading screen.
+- `docs/spec.md` describes what each feature does, and `apps/frontend/README.md` describes how to use it. Update both when changing a feature, and keep the README sections in the order of "Features" in the specs.
+- Before changing `apps/frontend`, read the sections of `apps/frontend/README.md` that apply:
+  - Loading data at startup, or changing `index.html`, `src/main.ts`, or `src/bootstrap.ts`: "Initial loading screen"
+  - Running async work that the user waits for: "Loading screen"
+  - Changing the app name, colors, or icons: "PWA installation screen"
+  - Changing the service worker or the files cached for offline use, or releasing a version: "Version updates"
+  - Adding a screen or a user action worth analyzing: "Logging"
+  - Adding a font, an image, or other third-party files without a package: "OSS license display"
+  - Changing how Google Analytics is set up: "Google Analytics wrapper"
+  - Storing data on the device: "IndexedDB wrapper"

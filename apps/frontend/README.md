@@ -1,5 +1,13 @@
 # PWA Kit - frontend
 
+## Initial loading screen
+
+Load the data the app needs before it is first shown, such as master data, in `loadInitialData` in `src/initialData.ts`. The screen stays until it finishes, and errors thrown there show the error message and the reload button.
+
+- Set the minimum display time with `VITE_INITIAL_LOADING_MIN_SECONDS` in `.env`.
+- Import app dependencies and install Vue plugins in `src/bootstrap.ts`, not in `src/main.ts`. Everything `src/main.ts` imports statically delays the screen.
+- The screen and its styles are in `index.html`, so that it appears before any other file loads. The loading screen below uses the same styles.
+
 ## Loading screen
 
 Wrap async work in `withLoading` to show the loading screen while it runs:
@@ -69,7 +77,26 @@ Set up Google Analytics as follows:
 
 Logs recorded while offline are saved and sent once back online, with no extra work. See the specs for the details.
 
-Events sent from `vp run dev` appear in DebugView. `src/utils/analytics.ts` is the wrapper around the Google Analytics library (gtag.js), which is loaded from Google at runtime.
+Events sent from `vp run dev` appear in DebugView.
+
+## OSS license display
+
+Link to `/licenses` to show the licenses of the open source software in the app. Packages bundled into the app are listed automatically when it is built.
+
+If you add software in another way, such as copying a font into `public`, add its license to `plugins/additionalLicenses.ts`.
+
+The list does not exist in `vp run dev`, so the screen shows an error there. Use `vp run -r build` and `vp run frontend#preview` to see it.
+
+## Google Analytics wrapper
+
+`src/utils/analytics.ts` wraps the Google Analytics library (gtag.js). To log from the app, use `logEvent` from [Logging](#logging) instead: events sent directly with the wrapper are not saved while offline.
+
+Use the wrapper to change how the library itself is set up:
+
+- `initAnalytics` loads the library and sets the parameters sent with every event. `src/utils/logging.ts` calls it at startup.
+- `trackEvent` sends an event.
+- `updatePageLocation` sets the current URL as the page of the following events. To keep more query parameters than the campaign ones, change `toPageLocation`.
+- `whenAnalyticsReady` resolves once the library has loaded. It never resolves if the library is blocked, so don't make the app wait for it.
 
 ## IndexedDB wrapper
 
@@ -93,11 +120,3 @@ await database.delete('notes', 1)
 ```
 
 Use `database.transaction` to run several operations as one. See `src/utils/offlineLog.ts` for examples. Change the database name in `src/database.ts` to that of your app.
-
-## OSS license display
-
-Link to `/licenses` to show the licenses of the open source software in the app. Packages bundled into the app are listed automatically when it is built.
-
-If you add software in another way, such as copying a font into `public`, add its license to `plugins/additionalLicenses.ts`.
-
-The list does not exist in `vp run dev`, so the screen shows an error there. Use `vp run -r build` and `vp run frontend#preview` to see it.
