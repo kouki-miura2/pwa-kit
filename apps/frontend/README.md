@@ -83,7 +83,7 @@ Events sent from `vp run dev` appear in DebugView.
 
 Link to `/licenses` to show the licenses of the open source software in the app. Packages bundled into the app are listed automatically when it is built.
 
-If you add software in another way, such as copying a font into `public`, add its license to `plugins/additionalLicenses.ts`.
+If you add software in another way, such as copying a font into `public`, add its license to `plugins/additionalLicenses.ts`. Use `note` to show what it is used for, where it comes from, or a credit that its license requires.
 
 The list does not exist in `vp run dev`, so the screen shows an error there. Use `vp run -r build` and `vp run frontend#preview` to see it.
 

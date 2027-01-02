@@ -39,7 +39,7 @@ void load()
         <v-btn text="Try again" @click="load" />
       </v-card-text>
 
-      <v-expansion-panels v-else variant="accordion">
+      <v-expansion-panels v-else multiple variant="accordion">
         <v-expansion-panel v-for="license in licenses" :key="`${license.name}@${license.version}`">
           <v-expansion-panel-title>
             <div>
@@ -50,7 +50,11 @@ void load()
             </div>
           </v-expansion-panel-title>
           <v-expansion-panel-text>
-            <div class="license-text">{{ license.text ?? 'No license text is provided.' }}</div>
+            <p v-if="license.note" class="note mb-3">{{ license.note }}</p>
+            <!-- Focusable so that it can be scrolled with the keyboard -->
+            <div class="license-text" tabindex="0">
+              {{ license.text ?? 'No license text is provided.' }}
+            </div>
           </v-expansion-panel-text>
         </v-expansion-panel>
       </v-expansion-panels>
@@ -64,11 +68,15 @@ void load()
 
 <style scoped>
 .name,
+.note,
 .license-text {
   overflow-wrap: anywhere;
 }
 .license-text {
   font-size: 0.875rem;
   white-space: pre-wrap;
+  /* Keeps the list within reach when a long license is open */
+  max-height: 50vh;
+  overflow-y: auto;
 }
 </style>
