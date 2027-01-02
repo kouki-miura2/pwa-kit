@@ -29,6 +29,9 @@ export default defineConfig({
         globPatterns: ['**/*.{js,css,html,woff2,png,svg,webmanifest,json}'],
         // The Japanese fonts exceed the default of 2 MiB
         maximumFileSizeToCacheInBytes: 3 * 1024 * 1024,
+        // The defaults, plus `v`: the icon font's CSS requests `...woff2?v=7.4.47`, which is
+        // cached without `v`, so the icons would be missing offline
+        ignoreURLParametersMatching: [/^utm_/, /^fbclid$/, /^v$/],
       },
     }),
   ],
