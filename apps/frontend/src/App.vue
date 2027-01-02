@@ -1,13 +1,27 @@
 <script setup lang="ts">
+import { watch } from 'vue'
+import { useTheme } from 'vuetify'
+
+import AnalyticsConsentBanner from './components/AnalyticsConsentBanner.vue'
+import ErrorSnackbar from './components/ErrorSnackbar.vue'
 import LoadingScreen from './components/LoadingScreen.vue'
 import UpdateSnackbar from './components/UpdateSnackbar.vue'
 import { useInstallStore } from './stores/install.ts'
+import { useThemeStore } from './stores/theme.ts'
 import { useUpdateStore } from './stores/update.ts'
-import { logEvent } from './utils/logging.ts'
+import { applyColorScheme } from './utils/colorScheme.ts'
 
 // Create the store at startup so that it doesn't miss the browser's install events
-const install = useInstallStore()
-logEvent('app_start', { display_mode: install.isInstalled ? 'standalone' : 'browser' })
+useInstallStore()
+
+const theme = useThemeStore()
+const vuetifyTheme = useTheme()
+watch(
+  () => theme.setting,
+  (setting) => vuetifyTheme.change(setting),
+)
+// Also changes with the setting of the device
+watch(() => vuetifyTheme.current.value.dark, applyColorScheme, { immediate: true })
 
 // The service worker exists only in production builds
 const update = useUpdateStore()
@@ -31,6 +45,8 @@ if (import.meta.env.PROD) {
       <RouterView />
     </v-main>
 
+    <AnalyticsConsentBanner />
+    <ErrorSnackbar />
     <UpdateSnackbar />
     <LoadingScreen />
   </v-app>

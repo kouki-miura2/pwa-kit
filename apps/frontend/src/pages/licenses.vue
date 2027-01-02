@@ -31,12 +31,12 @@ void load()
 
 <template>
   <v-container max-width="800">
-    <v-card title="Open source licenses" prepend-icon="mdi-license">
-      <v-card-text>This app uses the following open source software.</v-card-text>
+    <v-card title="オープンソースライセンス" prepend-icon="mdi-license">
+      <v-card-text>このアプリは、以下のオープンソースソフトウェアを使用しています。</v-card-text>
 
       <v-card-text v-if="hasFailed" role="alert">
-        <p class="mb-4">Couldn't load the licenses.</p>
-        <v-btn text="Try again" @click="load" />
+        <p class="mb-4">ライセンスを読み込めませんでした。</p>
+        <v-btn text="再試行" @click="load" />
       </v-card-text>
 
       <v-expansion-panels v-else multiple variant="accordion">
@@ -53,14 +53,14 @@ void load()
             <p v-if="license.note" class="note mb-3">{{ license.note }}</p>
             <!-- Focusable so that it can be scrolled with the keyboard -->
             <div class="license-text" tabindex="0">
-              {{ license.text ?? 'No license text is provided.' }}
+              {{ license.text ?? 'ライセンスの本文はありません。' }}
             </div>
           </v-expansion-panel-text>
         </v-expansion-panel>
       </v-expansion-panels>
 
       <v-card-actions>
-        <v-btn to="/" text="Back to home" />
+        <v-btn to="/" text="ホームに戻る" />
       </v-card-actions>
     </v-card>
   </v-container>

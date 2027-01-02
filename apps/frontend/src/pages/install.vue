@@ -6,20 +6,19 @@ const install = useInstallStore()
 
 <template>
   <v-container max-width="600">
-    <v-card title="Install app" prepend-icon="mdi-cellphone-arrow-down">
+    <v-card title="アプリをインストール" prepend-icon="mdi-cellphone-arrow-down">
       <v-card-text v-if="install.isInstalled">
-        The app is installed. You can open it from your home screen or app list.
+        アプリはインストール済みです。ホーム画面やアプリ一覧から開けます。
       </v-card-text>
 
       <template v-else>
         <v-card-text>
-          Install the app to open it from your home screen or app list, without the browser's
-          address bar.
+          インストールすると、ホーム画面やアプリ一覧から、アドレスバーのない画面で開けます。
         </v-card-text>
 
         <v-card-text v-if="install.canPrompt">
           <v-btn color="primary" prepend-icon="mdi-download" @click="install.install">
-            Install
+            インストール
           </v-btn>
         </v-card-text>
 
@@ -27,45 +26,48 @@ const install = useInstallStore()
         <v-card-text v-else-if="install.isIos">
           <ol class="steps">
             <li>
-              Tap the Share button (<v-icon icon="mdi-export-variant" size="small" />) in Safari. If
-              you don't see it, tap the menu button (<v-icon
+              Safariの共有ボタン（<v-icon
+                icon="mdi-export-variant"
+                size="small"
+              />）をタップします。見つからない場合は、先にメニューボタン（<v-icon
                 icon="mdi-dots-horizontal"
                 size="small"
-              />) first, then <strong>Share</strong>.
+              />）をタップし、<strong>共有</strong>を選びます。
             </li>
             <li>
-              Choose <strong>Add to Home Screen</strong> (<v-icon
+              <strong>ホーム画面に追加</strong>（<v-icon
                 icon="mdi-plus-box-outline"
                 size="small"
-              />). If you don't see it, scroll down or tap <strong>View More</strong>.
+              />）を選びます。見つからない場合は、下にスクロールするか、残りの項目を表示してください。
             </li>
             <li>
-              If <strong>Open as Web App</strong> is shown, keep it on. Then tap
-              <strong>Add</strong>.
+              <strong>Webアプリとして開く</strong
+              >が表示された場合は、オンのままにします。最後に<strong>追加</strong>をタップします。
             </li>
           </ol>
-          <p class="mt-4">If you opened this page inside another app, open it in Safari first.</p>
+          <p class="mt-4">
+            ほかのアプリの中でこのページを開いている場合は、先にSafariで開いてください。
+          </p>
         </v-card-text>
 
         <v-card-text v-else>
           <ul class="steps">
             <li>
-              Open the browser menu and choose <strong>Install app</strong> or
-              <strong>Add to Home screen</strong>.
+              ブラウザのメニューを開き、<strong>アプリをインストール</strong>または<strong>ホーム画面に追加</strong>を選びます。
             </li>
             <li>
-              In Safari on a Mac, choose <strong>File</strong> &gt; <strong>Add to Dock</strong>.
+              MacのSafariでは、<strong>ファイル</strong> &gt;
+              <strong>Dockに追加</strong>を選びます。
             </li>
           </ul>
           <p class="mt-4">
-            If you can't find these options, the app may already be installed, or your browser may
-            not support installing apps.
+            項目が見つからない場合は、すでにインストール済みか、ブラウザがアプリのインストールに対応していない可能性があります。
           </p>
         </v-card-text>
       </template>
 
       <v-card-actions>
-        <v-btn to="/" text="Back to home" />
+        <v-btn to="/" text="ホームに戻る" />
       </v-card-actions>
     </v-card>
   </v-container>

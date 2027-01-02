@@ -12,7 +12,7 @@ const loading = useLoadingStore()
     no-click-animation
   >
     <!-- The dots are styled in index.html, shared with the initial loading screen -->
-    <div class="loading-dots" role="status" aria-label="Loading">
+    <div class="loading-dots" role="status" aria-label="読み込み中">
       <span class="loading-dot"></span>
       <span class="loading-dot"></span>
       <span class="loading-dot"></span>

@@ -4,6 +4,7 @@ import { createMemoryHistory, createRouter } from 'vue-router'
 
 const trackEvent = vi.fn()
 const initAnalytics = vi.fn()
+const stopAnalytics = vi.fn()
 
 let browserWindow: EventTarget
 let connection: { onLine: boolean }
@@ -18,6 +19,7 @@ beforeEach(() => {
   vi.resetModules()
   trackEvent.mockClear()
   initAnalytics.mockClear()
+  stopAnalytics.mockClear()
   browserWindow = new EventTarget()
   connection = { onLine: true }
   analyticsReady = Promise.resolve()
@@ -28,6 +30,7 @@ beforeEach(() => {
   vi.doMock('./analytics.ts', async (importOriginal) => ({
     ...(await importOriginal<object>()),
     initAnalytics,
+    stopAnalytics,
     trackEvent,
     whenAnalyticsReady: analyticsReady,
   }))
@@ -53,10 +56,10 @@ const createTestRouter = () => {
 /** Starts logging like a newly opened tab. */
 const openApp = async (measurementId = 'G-TEST') => {
   vi.resetModules()
-  const { logEvent, startLogging } = await import('./logging.ts')
+  const { logEvent, startLogging, stopLogging } = await import('./logging.ts')
   const router = createTestRouter()
   startLogging(router, measurementId)
-  return { logEvent, router }
+  return { logEvent, router, startLogging, stopLogging }
 }
 
 const getSavedNames = async () => {
@@ -179,4 +182,33 @@ test('deletes the oldest logs beyond the limit', async () => {
   expect(names).toHaveLength(MAX_OFFLINE_LOGS)
   expect(names[0]).toBe('old_1')
   expect(names.at(-1)).toBe('newest')
+})
+
+test('logs the current screen when started after it was shown', async () => {
+  const { router, startLogging } = await openApp('')
+  await router.push('/')
+  startLogging(router, 'G-TEST')
+  expect(getSentNames()).toEqual(['page_view'])
+})
+
+test('stops logging, deletes unsent logs, and can start again', async () => {
+  const { logEvent, router, startLogging, stopLogging } = await openApp()
+  await router.push('/')
+  setOnline(false)
+  await vi.waitFor(async () => expect(await getSavedNames()).toEqual(['offline_start']))
+  await stopLogging()
+  expect(stopAnalytics).toHaveBeenCalledOnce()
+  await expect(getSavedNames()).resolves.toEqual([])
+
+  trackEvent.mockClear()
+  logEvent('pwa_install')
+  setOnline(true)
+  logEvent('pwa_install')
+  await router.push('/settings')
+  expect(trackEvent).not.toHaveBeenCalled()
+  await expect(getSavedNames()).resolves.toEqual([])
+
+  startLogging(router, 'G-TEST')
+  await router.push('/')
+  expect(getSentNames()).toEqual(['page_view', 'page_view'])
 })

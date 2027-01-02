@@ -26,6 +26,8 @@ export default defineConfig({
       // Use public/manifest.webmanifest
       manifest: false,
       workbox: {
+        // Opening these URLs, such as for a login callback or a download, has to reach the server
+        navigateFallbackDenylist: [/^\/api(?:[/?]|$)/],
         globPatterns: ['**/*.{js,css,html,woff2,png,svg,webmanifest,json}'],
         // The Japanese fonts exceed the default of 2 MiB
         maximumFileSizeToCacheInBytes: 3 * 1024 * 1024,

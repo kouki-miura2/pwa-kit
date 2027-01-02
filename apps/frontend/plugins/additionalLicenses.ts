@@ -11,7 +11,7 @@ const root = join(import.meta.dirname, '..')
 const readNotoSansJp = (): License => ({
   name: 'Noto Sans JP',
   identifier: 'OFL-1.1',
-  note: 'The font of the text in the app. https://fonts.google.com/noto/specimen/Noto+Sans+JP',
+  note: 'アプリの文字に使用しているフォントです。https://fonts.google.com/noto/specimen/Noto+Sans+JP',
   text: readFileSync(join(root, 'public/fonts/noto-sans-jp/OFL.txt'), 'utf8').trim(),
 })
 
@@ -25,7 +25,7 @@ const readWorkbox = (): License => {
     name: 'workbox',
     version,
     identifier: license,
-    note: 'Makes the app work offline. https://github.com/GoogleChrome/workbox',
+    note: 'アプリをオフラインで使えるようにします。https://github.com/GoogleChrome/workbox',
     text: readFileSync(join(dirname(packagePath), 'LICENSE'), 'utf8').trim(),
   }
 }

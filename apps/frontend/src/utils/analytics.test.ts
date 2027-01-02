@@ -76,3 +76,42 @@ test.each([
   const { toPageLocation } = await loadAnalytics()
   expect(toPageLocation(href)).toBe(expected)
 })
+
+test('stops sending, deletes only its own cookies, and can start again', async () => {
+  const deleted: Array<string> = []
+  vi.stubGlobal('location', { href: 'https://app.example.com/', hostname: 'app.example.com' })
+  Object.defineProperty(document, 'cookie', {
+    get: () => '_ga=1; _ga_TEST=2; _gallery=3; session=4',
+    set: (cookie: string) => deleted.push(cookie),
+  })
+  const analytics = await loadAnalytics()
+  analytics.initAnalytics('G-TEST')
+  analytics.stopAnalytics()
+  const commandCount = getCommands().length
+  analytics.trackEvent('sample')
+
+  expect(getCommands()).toHaveLength(commandCount)
+  expect(browserWindow).toHaveProperty('ga-disable-G-TEST', true)
+  expect(new Set(deleted.map((cookie) => cookie.split('=')[0]))).toEqual(
+    new Set(['_ga', '_ga_TEST']),
+  )
+  expect(deleted).toContain('_ga=; max-age=0; path=/; domain=example.com')
+
+  analytics.initAnalytics('G-TEST')
+  analytics.trackEvent('sample')
+  expect(browserWindow).toHaveProperty('ga-disable-G-TEST', false)
+  expect(getCommands().at(-1)).toEqual(['event', 'sample', {}])
+  expect(getCommands().filter(([name]) => name === 'config')).toHaveLength(1)
+  expect(scripts).toHaveLength(1)
+})
+
+test('does not load gtag.js when back online after it was stopped', async () => {
+  Object.defineProperty(document, 'cookie', { value: '', writable: true })
+  vi.stubGlobal('location', { href: 'https://example.com/', hostname: 'example.com' })
+  const analytics = await loadAnalytics()
+  analytics.initAnalytics('G-TEST')
+  scripts[0]?.dispatchEvent(new Event('error'))
+  analytics.stopAnalytics()
+  browserWindow.dispatchEvent(new Event('online'))
+  expect(scripts).toHaveLength(1)
+})

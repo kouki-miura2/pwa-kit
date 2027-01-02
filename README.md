@@ -6,6 +6,7 @@ A PWA starter kit powered by Vite+.
 
 - Frontend only
 - No secrets stored
+- Japanese UI
 
 ## Tech Stack
 
@@ -28,8 +29,14 @@ A PWA starter kit powered by Vite+.
   - Guides users through installing the PWA
 - Version updates
   - Lets users check for updates and reload the app
+- Settings
+  - Lets users choose light or dark mode, and whether to allow usage analytics
+- Error handling
+  - Shows a message when something goes wrong
 - Logging
   - Records access and event logs
+- Analytics consent
+  - Asks users before sending logs to Google Analytics
 - OSS license display
 - Google Analytics wrapper
 - IndexedDB wrapper
@@ -64,6 +71,8 @@ vp run -r test
 ```bash
 vp run typecheck
 ```
+
+> Give every new app and package a `typecheck` script, or it is skipped.
 
 - Build the monorepo:
 

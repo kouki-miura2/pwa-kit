@@ -8,6 +8,7 @@
   "scripts": {
     "build": "vp pack --no-fixed-extension --dts",
     "dev": "vp pack --watch --no-fixed-extension --dts",
+    "typecheck": "vp lint --type-aware --type-check .",
     "test": "vp test",
     "check": "vp check"
   },

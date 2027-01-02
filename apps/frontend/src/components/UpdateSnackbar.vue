@@ -10,10 +10,10 @@ const update = useUpdateStore()
 <template>
   <!-- The version screen has its own update button -->
   <v-snackbar :model-value="update.isPromptVisible && route.path !== '/version'" :timeout="-1">
-    A new version is available.
+    新しいバージョンがあります。
     <template #actions>
-      <v-btn variant="text" text="Later" @click="update.dismiss" />
-      <v-btn variant="text" text="Update" @click="update.update" />
+      <v-btn variant="text" text="あとで" @click="update.dismiss" />
+      <v-btn variant="text" text="更新" @click="update.update" />
     </template>
   </v-snackbar>
 </template>

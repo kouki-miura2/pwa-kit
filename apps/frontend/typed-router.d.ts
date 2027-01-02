@@ -54,6 +54,13 @@ declare module 'vue-router/auto-routes' {
       Record<never, never>,
       | never
     >,
+    '/settings': RouteRecordInfo<
+      '/settings',
+      '/settings',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
     '/version': RouteRecordInfo<
       '/version',
       '/version',
@@ -93,6 +100,14 @@ declare module 'vue-router/auto-routes' {
     'src/pages/licenses.vue': {
       routes:
         | '/licenses'
+      views:
+        | never
+      pathParamNames:
+        | never
+    }
+    'src/pages/settings.vue': {
+      routes:
+        | '/settings'
       views:
         | never
       pathParamNames:

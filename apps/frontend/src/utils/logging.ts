@@ -1,8 +1,20 @@
 import type { Router } from 'vue-router'
 
-import { initAnalytics, toPageLocation, trackEvent, updatePageLocation } from './analytics.ts'
+import {
+  initAnalytics,
+  stopAnalytics,
+  toPageLocation,
+  trackEvent,
+  updatePageLocation,
+} from './analytics.ts'
 import type { AnalyticsParams } from './analytics.ts'
-import { beginOffline, endOffline, saveOfflineLog, sendOfflineLogs } from './offlineLog.ts'
+import {
+  beginOffline,
+  clearOfflineLogs,
+  endOffline,
+  saveOfflineLog,
+  sendOfflineLogs,
+} from './offlineLog.ts'
 import { getVersion } from './version.ts'
 
 /**
@@ -18,6 +30,7 @@ export interface LogEvents {
 }
 
 let isLogging = false
+let isListening = false
 
 const getOfflineParams = () => ({
   // Saved with the log because both may be different when it is sent
@@ -50,9 +63,13 @@ export const logEvent = <Name extends keyof LogEvents>(
 }
 
 const handleOffline = async () => {
+  if (!isLogging) {
+    return
+  }
   const now = new Date().toISOString()
   try {
-    if (await beginOffline(now)) {
+    // Logging may have been stopped in the meantime
+    if ((await beginOffline(now)) && isLogging) {
       await saveOfflineLog('offline_start', { ...getOfflineParams(), is_offline: true }, now)
     }
   } catch (error) {
@@ -61,10 +78,13 @@ const handleOffline = async () => {
 }
 
 const handleOnline = async () => {
+  if (!isLogging) {
+    return
+  }
   const now = new Date()
   try {
     const since = await endOffline(now.toISOString())
-    if (since) {
+    if (since && isLogging) {
       const offlineSeconds = Math.round((now.getTime() - Date.parse(since)) / 1000)
       await saveOfflineLog(
         'offline_end',
@@ -79,11 +99,11 @@ const handleOnline = async () => {
 }
 
 /**
- * Starts logging and logs every screen the router shows. Call it before installing the router.
- * Without a measurement ID, nothing is logged.
+ * Starts logging and logs every screen the router shows, including the current one if any.
+ * Without a measurement ID, nothing is logged. Call it only with the user's consent.
  */
 export const startLogging = (router: Router, measurementId: string | undefined) => {
-  if (!measurementId) {
+  if (!measurementId || isLogging) {
     return
   }
   isLogging = true
@@ -93,17 +113,41 @@ export const startLogging = (router: Router, measurementId: string | undefined) 
     ...(import.meta.env.DEV && { debug_mode: true }),
   })
 
-  window.addEventListener('offline', handleOffline)
-  window.addEventListener('online', handleOnline)
   // The connection may have changed while the app was closed
   void (navigator.onLine ? handleOnline() : handleOffline())
 
+  // Already on a screen if the user has just given their consent
+  if (router.currentRoute.value.matched.length > 0) {
+    updatePageLocation()
+    void log('page_view')
+  }
+
+  if (isListening) {
+    return
+  }
+  isListening = true
+  window.addEventListener('offline', handleOffline)
+  window.addEventListener('online', handleOnline)
   router.afterEach((to, from, failure) => {
     // `matched` is empty before the first navigation
     const isNewScreen = from.matched.length === 0 || to.path !== from.path
-    if (!failure && isNewScreen) {
+    if (isLogging && !failure && isNewScreen) {
       updatePageLocation()
       void log('page_view')
     }
   })
+}
+
+/** Stops logging and deletes the logs not sent yet. `startLogging` can start it again. */
+export const stopLogging = async () => {
+  if (!isLogging) {
+    return
+  }
+  isLogging = false
+  stopAnalytics()
+  try {
+    await clearOfflineLogs()
+  } catch (error) {
+    console.error(error)
+  }
 }

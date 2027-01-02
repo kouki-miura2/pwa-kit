@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "ready": "vp check && vp run typecheck && vp run -r test && vp run -r build",
-    "typecheck": "vp run utils#build && vp run frontend#typecheck && vp lint --type-aware --type-check packages",
+    "typecheck": "vp run --filter './packages/*' build && vp run --filter './packages/*' --filter './apps/*' typecheck",
     "dev": "vp run frontend#dev",
     "prepare": "vp config"
   },

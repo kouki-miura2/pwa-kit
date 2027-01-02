@@ -1,15 +1,42 @@
 <!doctype html>
-<html lang="en">
+<html lang="ja">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" href="/icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
-    <meta name="theme-color" content="#ffffff" />
+    <!-- data-light and data-dark are the colors for each mode. content is the one in use -->
+    <meta name="theme-color" content="#ffffff" data-light="#ffffff" data-dark="#212121" />
     <title>PWA Kit</title>
+    <!-- Applies the theme setting (src/stores/theme.ts) before anything is shown -->
+    <script>
+      {
+        let theme
+        try {
+          theme = localStorage.getItem('theme')
+        } catch {
+          // The storage is blocked, so follow the device
+        }
+        const isDark =
+          theme === 'dark' ||
+          (theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches)
+        document.documentElement.dataset.colorScheme = isDark ? 'dark' : 'light'
+        const meta = document.querySelector('meta[name="theme-color"]')
+        meta.content = isDark ? meta.dataset.dark : meta.dataset.light
+      }
+    </script>
     <!-- Inlined so that the initial loading screen appears before any other resource loads -->
     <style>
+      /* The same background as Vuetify's light and dark themes */
+      html {
+        color-scheme: light;
+        background: #ffffff;
+      }
+      html[data-color-scheme='dark'] {
+        color-scheme: dark;
+        background: #121212;
+      }
       .initial-loading {
         position: fixed;
         inset: 0;
@@ -60,7 +87,7 @@
   <body>
     <!-- Vue replaces the contents of #app when the app is mounted -->
     <div id="app">
-      <div id="initial-loading" class="initial-loading" role="status" aria-label="Loading">
+      <div id="initial-loading" class="initial-loading" role="status" aria-label="読み込み中">
         <div class="loading-dots">
           <span class="loading-dot"></span>
           <span class="loading-dot"></span>
@@ -68,8 +95,8 @@
         </div>
       </div>
       <div id="initial-loading-error" class="initial-loading" role="alert" hidden>
-        <span>Failed to load.</span>
-        <button id="initial-loading-reload" type="button">Reload</button>
+        <span>読み込めませんでした。</span>
+        <button id="initial-loading-reload" type="button">再読み込み</button>
       </div>
     </div>
     <script type="module" src="/src/main.ts"></script>

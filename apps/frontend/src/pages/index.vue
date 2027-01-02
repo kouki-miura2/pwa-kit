@@ -22,17 +22,19 @@ const load = () =>
 <template>
   <!-- Replace the code below with your own template -->
   <div class="contents">
-    <v-btn @click="counter.increment">Count is: {{ counter.count }}</v-btn><br />
-    <v-btn @click="load">Load</v-btn><br />
-    <v-btn @click="logEvent('mode_start', { mode: 'A' })">Start mode A</v-btn><br />
-    <v-btn v-if="!install.isInstalled" to="/install">Install app</v-btn><br />
-    <v-btn to="/version">Version</v-btn><br />
-    <v-btn to="/licenses">Licenses</v-btn>
+    <v-btn @click="counter.increment">カウント: {{ counter.count }}</v-btn>
+    <v-btn @click="load">読み込み</v-btn>
+    <v-btn @click="logEvent('mode_start', { mode: 'A' })">モードAを開始</v-btn>
+    <v-btn v-if="!install.isInstalled" to="/install">アプリをインストール</v-btn>
+    <v-btn to="/settings">設定</v-btn>
+    <v-btn to="/version">バージョン情報</v-btn>
+    <v-btn to="/licenses">ライセンス</v-btn>
   </div>
 </template>
 
 <style scoped>
-.contents {
-  margin: 20px;
+/* Replace the code below with your own styles */
+.v-btn {
+  margin: 10px;
 }
 </style>

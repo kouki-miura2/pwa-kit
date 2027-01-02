@@ -25,6 +25,8 @@ export default defineConfig({
       'func-style': ['error', 'expression'],
       'no-console': ['error', { allow: ['error'] }],
       'react/jsx-no-target-blank': 'off',
+      // Mistakes Pinia's `use...Store` for React hooks
+      'react-hooks/rules-of-hooks': 'off',
       'typescript/no-non-null-assertion': 'off',
       'vite-plus/prefer-vite-plus-imports': 'error',
     },

@@ -10,13 +10,21 @@
   - Guides users through installing the PWA
 - Version updates
   - Lets users check for updates and reload the app
+- Settings
+  - Lets users choose light or dark mode, and whether to allow usage analytics
+- Error handling
+  - Shows a message when something goes wrong
 - Logging
   - Records access and event logs
+- Analytics consent
+  - Asks users before sending logs to Google Analytics
 - OSS license display
 - Google Analytics wrapper
 - IndexedDB wrapper
 
 ## Details
+
+- The UI is in Japanese, including Vuetify's built-in texts
 
 ### Initial loading screen
 
@@ -24,6 +32,7 @@
 - Switches to the app once loading has finished and the minimum display time has passed
 - The minimum display time is set in seconds by `VITE_INITIAL_LOADING_MIN_SECONDS` in `.env` (default: `0`, no minimum)
 - If loading fails, immediately shows an error message and a reload button
+- Follows the theme setting, so that the background does not flash when the app appears
 
 ### Loading screen
 
@@ -52,6 +61,23 @@
 - If the app is open in several tabs, updating one tab shows the message in the others
 - The version screen at `/version` shows the current version and lets users check for updates at any time
 - The app also works offline after the first visit, because the service worker caches its files
+- Opening URLs under `/api` always goes to the server, so that an API on the same origin can handle login callbacks and downloads
+
+### Settings
+
+- Shown at `/settings`. The settings are kept on the device and apply immediately, also in other open tabs
+- Theme: follows the device (default), light, or dark
+  - Also changes the color of the browser's address bar or the status bar
+  - The splash screen of the installed app is always light, because the web app manifest has only one set of colors
+- Usage analytics: allows or stops sending logs to Google Analytics. Shown only when `VITE_GA_MEASUREMENT_ID` is set
+
+### Error handling
+
+- Shows a message at the top of the screen for errors that the app does not handle itself, until the user closes it
+- The message does not include the details of the error, which go to the console
+- If the files of a screen cannot be loaded, such as when the tab runs a version that was replaced, asks the user to reload the app and shows a reload button
+- Ignores canceled requests
+- Errors before the app is first shown appear on the initial loading screen instead
 
 ### Logging
 
@@ -63,13 +89,23 @@
   - `pwa_update`: the user chose to update to a new version
 - Sends the app version (`app_version`) with every event
 - Removes the query and hash from page URLs, except for campaign parameters, because they may contain private data
-- Sends nothing and loads nothing from Google unless `VITE_GA_MEASUREMENT_ID` is set
+- Sends nothing and loads nothing from Google unless `VITE_GA_MEASUREMENT_ID` is set and the user has allowed it
 - Offline logs: logs recorded while offline are saved in IndexedDB and sent once the device is back online
   - Also logs when the device goes offline (`offline_start`) and comes back online (`offline_end`, with the length in `offline_seconds`)
   - If the app is closed before it is back online, sends them the next time it is opened online. In that case, `offline_end` is when the app was opened
   - Google Analytics records when it receives a log, so saved logs also have the original time (`occurred_at`, UTC). Logs recorded while offline have `is_offline`
   - Keeps up to 1,000 logs, deleting the oldest first
   - Logs may still be lost if the connection drops again right after coming back, or if the device has a network connection without internet access
+
+### Analytics consent
+
+- Shows a banner at the bottom of the screen until the user allows or refuses usage analytics. The app can be used without choosing
+- Until the user allows it, loads nothing from Google, sets no cookies, and records no logs, including offline logs
+- Once allowed, logs the start of the app and the current screen, then everything after that
+- The user can change their choice on the settings screen at any time. When they stop allowing it:
+  - Nothing more is sent
+  - The Google Analytics cookies and the logs not sent yet are deleted
+- Not shown unless `VITE_GA_MEASUREMENT_ID` is set
 
 ### OSS license display
 
@@ -87,6 +123,7 @@
 - Sends events with a name and parameters, and can add common parameters to every event
 - Does not send page views on its own, so that the app controls when they are sent
 - Sets the URL sent with events, without the query and hash except for campaign parameters
+- Can be stopped and started again while the app is open. Stopping it deletes its cookies
 - Keeps events sent before the library has loaded in memory, and sends them once it has loaded
 - If the library fails to load, such as when the app is opened offline, loads it again when the device is back online
 - Cannot tell whether an event has reached Google Analytics, because the library does not report it

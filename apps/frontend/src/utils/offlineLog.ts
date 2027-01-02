@@ -53,6 +53,12 @@ export const sendOfflineLogs = async () => {
   }
 }
 
+/** Deletes everything saved for logging. */
+export const clearOfflineLogs = async () => {
+  await database.clear('offlineLogs')
+  await database.clear('offlineSince')
+}
+
 /** Records when the device went offline. Returns false if it was already recorded. */
 export const beginOffline = (since: string) =>
   database.transaction('offlineSince', 'readwrite', async (store) => {
