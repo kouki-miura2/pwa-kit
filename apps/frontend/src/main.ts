@@ -3,7 +3,7 @@
 import { captureInstallPrompt } from './utils/installPrompt.ts'
 import { parseSeconds, withMinDuration } from './utils/minDuration.ts'
 
-const DEFAULT_MIN_SECONDS = 1
+const DEFAULT_MIN_SECONDS = 0
 
 const loadApp = async () => {
   const { createReadyApp } = await import('./bootstrap.ts')

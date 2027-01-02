@@ -22,7 +22,7 @@
 
 - Shows three colorful dots bouncing one after another in the center of the screen
 - Switches to the app once loading has finished and the minimum display time has passed
-- The minimum display time is set in seconds by `VITE_INITIAL_LOADING_MIN_SECONDS` in `.env` (default: `1`)
+- The minimum display time is set in seconds by `VITE_INITIAL_LOADING_MIN_SECONDS` in `.env` (default: `0`, no minimum)
 - If loading fails, immediately shows an error message and a reload button
 
 ### Loading screen

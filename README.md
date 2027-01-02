@@ -42,10 +42,10 @@ A PWA starter kit powered by Vite+.
 cp apps/frontend/.env.example apps/frontend/.env
 ```
 
-| Variable                           | Description                                                                 |
-| ---------------------------------- | --------------------------------------------------------------------------- |
-| `VITE_INITIAL_LOADING_MIN_SECONDS` | Minimum time to show the initial loading screen, in seconds (default: `1`)  |
-| `VITE_GA_MEASUREMENT_ID`           | Google Analytics measurement ID. Logs are not sent if it is empty (default) |
+| Variable                           | Description                                                                            |
+| ---------------------------------- | -------------------------------------------------------------------------------------- |
+| `VITE_INITIAL_LOADING_MIN_SECONDS` | Minimum time to show the initial loading screen, in seconds (default: `0`, no minimum) |
+| `VITE_GA_MEASUREMENT_ID`           | Google Analytics measurement ID. Logs are not sent if it is empty (default)            |
 
 - Run all checks, tests, and builds:
 
