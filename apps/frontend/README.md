@@ -69,6 +69,24 @@ logEvent('mode_start', { mode: 'A' })
 - Use snake_case names of up to 40 characters, and avoid the [reserved names](https://support.google.com/analytics/answer/13316687).
 - Never log personal data such as names and email addresses. URL paths are logged too, so keep personal data out of them.
 
+These events are logged. Update the table when you add or change one:
+
+| Event           | When it is logged                                              | Parameters                                                |
+| --------------- | -------------------------------------------------------------- | --------------------------------------------------------- |
+| `page_view`     | A screen is shown, including the first one                     | None                                                      |
+| `app_start`     | The app is opened                                              | `display_mode`: `standalone` (installed app) or `browser` |
+| `pwa_install`   | The app is installed (not reported on iPhone and iPad)         | None                                                      |
+| `pwa_update`    | The user chooses to update to a new version                    | None                                                      |
+| `offline_start` | The device goes offline, or the app is opened offline          | None                                                      |
+| `offline_end`   | The device comes back online, or the app is next opened online | `offline_seconds`: how long it was offline, in seconds    |
+| `mode_start`    | Sample event: replace it with your own                         | `mode`: the name of the mode                              |
+
+These parameters are added automatically:
+
+- `app_version`: the app version, on every event
+- `is_offline`: `true` on events recorded while offline
+- `occurred_at`: the original time (UTC), on events that were saved and sent later
+
 Set up Google Analytics as follows:
 
 1. In the web data stream, open the enhanced measurement settings and turn off "Page changes based on browser history events" under "Page views". Otherwise, screens are counted twice.
